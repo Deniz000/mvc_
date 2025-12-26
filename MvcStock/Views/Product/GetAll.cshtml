@@ -1,0 +1,43 @@
+﻿@using MvcStock.Models.Entity
+@model List<Urunler>
+@{
+    ViewBag.Title = "GetAll";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<table id="tbl1" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ürün Id</th>
+            <th>Kategorisi</th>
+            <th>Adı</th>
+            <th>Marka</th>
+            <th>Fiyat</th>
+            <th>Stock Adedi</th>
+            <th> Sil </th>
+            <th> Güncelle </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.UrunID</td>
+                <td>
+                    @(item.Kategoriler?.KategoriAd ?? "Kategori yok")
+                </td>
+                <td>@item.UrunAd</td>
+                <td>@item.Marka</td>
+                <td>@item.Fiyat</td>
+                <td>@item.Stock</td>
+                <td><a href="/Product/Delete/@item.UrunID" class="btn btn-danger"> Sil </a> </td>
+                <td><a href="/Product/GetProduct/@item.UrunID" class="btn btn-success"> Update </a> </td>
+            </tr>
+        }
+</table>
+<a href="/Product/NewProduct/" class="btn btn-primary">Yeni Ürün Ekle</a>
+<link href="~/Content/DataTables/css/dataTables.bootstrap4.css" rel="stylesheet" />
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.22/js/jquery.dataTables.min.js"></script>
+<script>
+    $('#tbl1').DataTable();
+</script>

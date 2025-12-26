@@ -1,0 +1,35 @@
+﻿@using MvcStock.Models.Entity
+@model List<Musteriler>
+@{
+    ViewBag.Title = "SelectMethod";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@using (Html.BeginForm("SelectMethod", "Customer", FormMethod.Post))
+{
+    <p>
+       <b> Aranacak Müşteri : </b> @Html.TextBox("p")
+        <input type="submit" value="Ara" class="btn btn-primary" />
+    </p>
+
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Müşteri Id</th>
+        <th>Müşteri Adı Soyadı</th>
+        <th> Sil </th>
+        <th> Güncelle </th>
+    </tr>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MusteriID </td>
+                <td>@item.MusteriAd @item.MusteriSoyad</td>
+                <td><a href="/Customer/Delete/@item.MusteriID" class="btn btn-danger"> Sil </a> </td>
+                <td><a href="/Customer/GetCustomer/@item.MusteriID" class="btn btn-success"> Update </a> </td>
+            </tr>
+        }
+</table>
+<a href="/Customer/NewCustomer/" class="btn btn-primary">Yeni Müşteri Ekle</a>

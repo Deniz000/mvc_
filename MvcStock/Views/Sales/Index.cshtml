@@ -1,0 +1,46 @@
+﻿@model  MvcStock.Models.Entity.Satislar
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#Modal1">
+    Satış Yap
+</button>
+<div class="modal" id="Modal1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Satış Ekranı</h2>
+            </div>
+            <form method="post">
+                <div class="modal-body">
+                    <label>Ürün Adı: </label>
+                    @Html.TextBoxFor(x => x.Urun, new { @class = "form-control", @placeholder = "Urun" })
+                    <br />
+                    <label>Müşteri Adı Soyadı: </label>
+                    @Html.TextBoxFor(x => x.Musteri, new { @class = "form-control", @placeholder = "Ad Soyad" })
+                    <br />
+                    <label>Adet: </label>
+                    @Html.TextBoxFor(x => x.Adet, new { @class = "form-control", @placeholder = "0" })
+                    <br />
+                    <label>Fiyat: </label>
+                    @Html.TextBoxFor(x => x.Fiyat, new { @class = "form-control", @placeholder = "0" })
+                    <div class="modal-footer" style="display: flex; padding: 0;">
+                        <button type="submit" class="btn btn-info" style="width: 50%; margin-top: 10px; margin-right: 5px; height: 35px;">Satış Yap</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal" style="width: 50%; margin-top: 10px; margin-left:5px; height: 35px;">Vazgeç</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@*Sen <form method="post">
+    yazıp yanına bir action belirtmezsen, tarayıcı şunu der: "Hangi sayfadaysam, formu yine o sayfaya (aynı URL'e) gönder."
+
+    Senin sayfanın adresi şu an muhtemelen: localhost:XXXX/Satislar/Index
+
+    Sen butona basınca, form yine Satislar/Index adresine ama bu sefer POST tipiyle gider.
+
+    MVC mekanizması Controller'a bakar: "Kardeşim elimde bir POST isteği var, Index isminde ve başında [HttpPost] olan bir metodun var mı?" diye sorar.
+
+    Varsa onu çalıştırır. Bulamazsa hata verir. Seninkini buldu çünkü muhtemelen Controller'da metodun adı Index idi.*@

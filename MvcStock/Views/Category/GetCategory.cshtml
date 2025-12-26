@@ -1,0 +1,18 @@
+﻿@model MvcStock.Models.Entity.Kategoriler
+@{
+    ViewBag.Title = "GetCategory";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+@using (Html.BeginForm("Update", "Category", FormMethod.Post))
+{
+    @Html.HiddenFor(x => x.KategoriID)
+
+    <div class="form-group">
+        @Html.LabelFor(x => x.KategoriAd)
+        @Html.TextBoxFor(x => x.KategoriAd, new { @class = "form-control" })
+    </div>
+    <div>
+        <button class="form-control btn btn-warning">Update</button>
+    </div>
+}

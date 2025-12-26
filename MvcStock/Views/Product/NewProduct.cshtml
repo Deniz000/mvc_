@@ -1,0 +1,42 @@
+﻿@model MvcStock.Models.Entity.Urunler
+@{
+    ViewBag.Title = "NewProduct";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+
+<form class="form-group" method="post">
+    <div>
+        <label>Ürün Adı</label>
+        @Html.TextBoxFor(x => x.UrunAd, new { @class = "form-control", @placeholder = "Ürün Adı" })
+        @Html.ValidationMessageFor(x => x.UrunAd, "", new { @class = "text-danger" })
+    </div>
+    <div style="margin-top:15px">
+        <label>Ürün Kategori </label>
+        @Html.DropDownListFor(m => m.UrunKategori, (List<SelectListItem>)ViewBag.dgr, "Kategori Seçin", new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.UrunKategori, "", new { @class = "text-danger" })
+
+    </div>
+    <div style="margin-top:15px">
+        <label>Ürün Fiyatı</label>
+        @Html.TextBoxFor(x => x.Fiyat, new { @class = "form-control", @placeholder = "Ürün Fiyatı" })
+        @Html.ValidationMessageFor(x => x.Fiyat, "", new { @class = "text-danger" })
+
+    </div>
+    <div style="margin-top:15px">
+        <label>Ürün Markası </label>
+        @Html.TextBoxFor(x => x.Marka, new { @class = "form-control", @placeholder = "Ürün Markası" })
+        @Html.ValidationMessageFor(x => x.Marka, "", new { @class = "text-danger" })
+
+    </div>
+    <div style="margin-top:15px">
+        <label>Ürün Stock Adedi </label>
+        @Html.TextBoxFor(x => x.Stock, new { @class = "form-control", @placeholder = "Ürün Stock Adedi" })
+        @Html.ValidationMessageFor(x => x.Stock, "", new { @class = "text-danger" })
+
+    </div>
+    <div style="margin-top:15px">
+        <button class="btn btn-info">Kategori Ekle</button>
+    </div>
+</form>

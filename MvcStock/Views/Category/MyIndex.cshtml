@@ -1,0 +1,39 @@
+﻿@using MvcStock.Models.Entity
+@using PagedList.Mvc;
+@using PagedList;
+@model PagedList.IPagedList<Kategoriler>
+@{
+    ViewBag.Title = "MyIndex";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th> Kategori Id</th>
+        <th> Kategori Adı</th>
+        <th> Sil </th>
+        <th> Güncelle </th>
+    </tr>
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th>@item.KategoriID</th>
+                <td>@item.KategoriAd</td>
+                <td>
+                    <a href="/Category/Delete/@item.KategoriID?page=@Model.PageNumber" class="btn btn-danger"
+                       onclick="return confirm('Bu kategoriyi silmek istediğinize emin misiniz? Bu işlem geri alınamaz!')">
+                        Sil
+                    </a>
+                </td>
+                <td><a href="/Category/GetCategory/@item.KategoriID" class="btn btn-success"> Update </a> </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@Html.PagedListPager(Model, page => Url.Action("MyIndex", new { page }), new PagedListRenderOptions
+{
+    LiElementClasses = new string[] { "page-item" },
+})
+<a href="/Category/NewCategory/" class="btn btn-primary">Yeni Kategori Ekle</a>

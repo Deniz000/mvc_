@@ -1,0 +1,30 @@
+﻿@model MvcStock.Models.Entity.Musteriler
+@{
+    ViewBag.Title = "NewCustomer";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+<form class="form-group" method="post">
+    @*<div>
+            <label>İsim: </label>
+            <input type="text" class="form-control" name="MusteriAd" />
+        </div>
+        <div style="margin-top:15px">
+            <label>Soyisim: </label>
+            <input type="text" class="form-control" name="MusteriSoyad" />
+        </div>*@
+
+    <div>
+        <label>İsim: </label>
+        @Html.TextBoxFor(x => x.MusteriAd, new { @class = "form-control", @placeholder = "Müşteri Adı" })
+        @Html.ValidationMessageFor(x => x.MusteriAd, "", new { @class = "text-danger" })
+    </div>
+    <div style="margin-top:15px">
+        <label>Soyisim: </label>
+        @Html.TextBoxFor(x => x.MusteriSoyad, new { @class = "form-control", @placeholder = "Müşteri Soyadı" })
+        @Html.ValidationMessageFor(x => x.MusteriSoyad, "", new { @class = "text-danger" })
+        <div style="margin-top:15px">
+            <button class="btn btn-info">Müsteri Ekle</button>
+        </div>
+</form>

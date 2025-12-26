@@ -1,0 +1,26 @@
+﻿@model MvcStock.Models.Entity.Kategoriler
+@{
+    ViewBag.Title = "NewCategory";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<form class="form-group" method="post">
+    @*<div>
+            <label>Kategori Adı</label>
+            <input type="text" class="form-control" name="KategoriAd" />
+        </div> name kullanıldığı burada ama ben bu name i yanlış yazsam hata verir, linq tarzı yazdığımda aşağıdaki gibi
+        yanlış yazma şansım yok çünkü metodu olarak geliyor x.KategoriAd *@
+    <div>
+        <label>Kategori Adı</label>
+        @Html.TextBoxFor(x => x.KategoriAd, new { @class = "form-control", @placeholder = "Kategori Adı" })
+        @Html.ValidationMessageFor(x => x.KategoriAd, "", new { @class = "text-danger" })
+    </div>
+    <div style="margin-top:15px">
+        <button class="btn btn-info" id="btn1">Kategori Ekle</button>
+    </div>
+    <script>
+        $('#btn1').click(function () {
+            alert('müşteri ekleme işlemi yapıldı')
+        })
+    </script>
+</form>
